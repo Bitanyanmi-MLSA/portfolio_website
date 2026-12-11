@@ -133,7 +133,7 @@
 
     contactForm.addEventListener("invalid", (event) => {
       const field = event.target;
-      const label = field.closest("label")?.firstChild?.textContent.trim();
+      const label = field.labels?.[0]?.textContent.trim().toLowerCase();
       const message = field.validity.valueMissing
         ? `Please enter ${label || "the required information"}.`
         : `Please check ${label || "the highlighted field"}.`;
