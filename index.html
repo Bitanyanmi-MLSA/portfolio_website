@@ -134,8 +134,12 @@
     contactForm.addEventListener("invalid", (event) => {
       const field = event.target;
       const label = field.labels?.[0]?.textContent.trim().toLowerCase();
-      const message = field.validity.valueMissing
-        ? `Please enter ${label || "the required information"}.`
+      const missingFields = [...contactForm.querySelectorAll(":invalid")]
+        .filter((input) => input.validity.valueMissing)
+        .map((input) => input.labels?.[0]?.textContent.trim().toLowerCase())
+        .filter(Boolean);
+      const message = missingFields.length
+        ? `Please complete these required fields: ${missingFields.join(", ")}.`
         : `Please check ${label || "the highlighted field"}.`;
       setFormStatus(message, "error");
     }, true);
