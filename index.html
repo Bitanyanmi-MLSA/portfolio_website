@@ -156,8 +156,8 @@
           },
           body: JSON.stringify(data)
         });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.success === "false") {
+        const result = await response.json().catch(() => null);
+        if (!response.ok || !result || result.success !== "true") {
           throw new Error("FormSubmit could not accept the message.");
         }
 
