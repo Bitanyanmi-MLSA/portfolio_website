@@ -131,6 +131,15 @@
       formMessage.className = `form-message ${state}`;
     }
 
+    contactForm.addEventListener("invalid", (event) => {
+      const field = event.target;
+      const label = field.closest("label")?.firstChild?.textContent.trim();
+      const message = field.validity.valueMissing
+        ? `Please enter ${label || "the required information"}.`
+        : `Please check ${label || "the highlighted field"}.`;
+      setFormStatus(message, "error");
+    }, true);
+
     function createMailtoLink(data) {
       const body = `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`;
       const link = document.createElement("a");
